@@ -78,7 +78,8 @@ const approach = [
   <main class="brand-page">
     <SiteNav />
 
-    <section class="hero-section">
+    <section class="hero-section" data-folio="01" data-animate>
+      <span class="section-folio" aria-hidden="true">01</span>
       <div class="hero-copy" data-reveal>
         <p class="eyebrow">Venture product studio</p>
         <h1>We build useful software fast.</h1>
@@ -92,6 +93,7 @@ const approach = [
       </div>
 
       <aside class="snapshot-card" aria-label="YongAI by the numbers" data-reveal style="--reveal-delay: 90ms">
+        <span class="field-note" aria-hidden="true">Field note / 01</span>
         <p class="eyebrow">By the numbers</p>
         <h2>Small portfolio. Real surfaces.</h2>
         <div class="snapshot-list metric-list">
@@ -105,7 +107,8 @@ const approach = [
       </aside>
     </section>
 
-    <section id="portfolio" class="portfolio-section">
+    <section id="portfolio" class="portfolio-section" data-folio="02" data-animate>
+      <span class="section-folio" aria-hidden="true">02</span>
       <div class="section-header" data-reveal>
         <p class="eyebrow">Featured ventures</p>
         <h2>Products with a clear job to do.</h2>
@@ -113,7 +116,8 @@ const approach = [
 
       <div class="venture-board">
         {ventures.map((venture, index) => (
-          <article class={`venture-card ${venture.dark ? 'dark' : ''}`} data-reveal style={`--reveal-delay: ${(index % 2) * 70}ms`}>
+          <article class={`venture-card ${venture.dark ? 'dark' : ''}`} data-folio={`0${index + 1}`} data-reveal style={`--reveal-delay: ${(index % 2) * 70}ms`}>
+            <span class="card-folio" aria-hidden="true">{`0${index + 1}`}</span>
             <div class="card-head">
               <div class="venture-logo" aria-label={`${venture.name} logo`}>
                 <img src={venture.logo} alt={venture.logoAlt} loading="lazy" />
@@ -126,18 +130,19 @@ const approach = [
             <div class="proof-tags">
               {venture.proof.map((item) => <span>{item}</span>)}
             </div>
-            <a class="project-link" href={venture.url}>Open project →</a>
+            <a class="project-link" href={venture.url}>Open project <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
     </section>
 
-    <section id="method" class="method-section">
+    <section id="method" class="method-section" data-folio="03" data-animate>
+      <span class="section-folio" aria-hidden="true">03</span>
       <div class="section-header narrow" data-reveal>
         <p class="eyebrow">How we build</p>
         <h2>AI-assisted development, operator-grade discipline.</h2>
       </div>
-      <div class="approach-grid">
+      <div class="approach-grid" data-animate>
         {approach.map(([number, title, body], index) => (
           <article data-reveal style={`--reveal-delay: ${index * 70}ms`}>
             <span>{number}</span>
@@ -148,7 +153,9 @@ const approach = [
       </div>
     </section>
 
-    <section class="cta-section" data-reveal>
+    <section class="cta-section" data-folio="04" data-reveal>
+      <span class="cta-note" aria-hidden="true">Make / prove / ship</span>
+      <span class="section-folio" aria-hidden="true">04</span>
       <div>
         <p class="eyebrow">Contact</p>
         <h2>Have a focused product or workflow worth proving?</h2>
@@ -171,12 +178,41 @@ const approach = [
     overflow-x: hidden;
     color: #000;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F2 42%, #FAF8F2 100%);
+    background: #FAF8F2;
   }
 
   .hero-section, .portfolio-section, .method-section, .cta-section {
     width: min(1180px, calc(100% - 48px));
     margin-inline: auto;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-section::before,
+  .portfolio-section::before,
+  .method-section::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  .section-folio,
+  .card-folio,
+  .field-note,
+  .cta-note {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section-folio,
+  .card-folio {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-weight: 650;
+    line-height: .72;
+    letter-spacing: -.08em;
   }
 
   h1, h2, h3, p { margin-top: 0; }
@@ -191,8 +227,42 @@ const approach = [
     gap: clamp(34px, 5vw, 72px);
     padding-block: 40px 54px;
   }
+  .hero-section::before {
+    background:
+      radial-gradient(circle at 78% 40%, rgba(36,30,23,.07), transparent 27%),
+      linear-gradient(rgba(0,0,0,.026) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,.026) 1px, transparent 1px),
+      #FFFFFF;
+    background-size: auto, 56px 56px, 56px 56px, auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  }
+  .hero-section > .section-folio {
+    right: clamp(-12px, 1vw, 18px);
+    top: 14%;
+    z-index: -1;
+    color: rgba(0,0,0,.027);
+    font-size: clamp(180px, 24vw, 340px);
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity 1100ms var(--motion-ease), translate 1100ms var(--motion-ease);
+  }
+  .hero-section.is-visible > .section-folio { opacity: 1; translate: 0 0; }
 
-  h1 { max-width: 780px; margin-bottom: 20px; font-size: clamp(58px, 7vw, 96px); line-height: .96; font-weight: 700; letter-spacing: -.025em; }
+  h1 { max-width: 780px; margin-bottom: 20px; position: relative; font-size: clamp(58px, 7vw, 96px); line-height: .96; font-weight: 700; letter-spacing: -.025em; }
+  h1::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -15px;
+    width: clamp(84px, 10vw, 140px);
+    height: 2px;
+    background: #000;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms 260ms var(--motion-ease);
+  }
+  .hero-copy.is-visible h1::after { transform: scaleX(1); }
   .hero-sub { max-width: 640px; margin-bottom: 28px; color: #2F2F2F; font-size: clamp(18px, 2vw, 22px); line-height: 1.58; }
 
   .button, .project-link {
@@ -207,11 +277,23 @@ const approach = [
 
   .snapshot-card {
     padding: 28px;
+    position: relative;
+    overflow: hidden;
     border: 1px solid rgba(0,0,0,.12);
     border-radius: 22px;
-    background: rgba(255,255,255,.72);
+    background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(250,248,242,.82));
     box-shadow: 0 24px 70px rgba(36,30,23,.08);
     transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) ease, box-shadow var(--motion-base) var(--motion-ease);
+  }
+  .field-note {
+    right: -30px;
+    top: 62px;
+    color: rgba(0,0,0,.036);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    rotate: 90deg;
   }
   .snapshot-card:hover { transform: translateY(-3px); border-color: rgba(0,0,0,.2); box-shadow: 0 30px 78px rgba(36,30,23,.11); }
   .snapshot-card h2 { margin: 0 0 22px; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; font-weight: 650; }
@@ -222,9 +304,47 @@ const approach = [
   .snapshot-list em { color: #555; font-size: 12px; font-style: normal; font-weight: 780; text-transform: uppercase; letter-spacing: .11em; text-align: right; }
   .metric-list strong { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 42px; line-height: .9; }
   .metric-list span { max-width: 230px; color: #555; font-size: 13px; font-weight: 760; line-height: 1.3; text-align: right; }
+  .snapshot-card.is-visible .metric-list div { animation: metric-line-in 720ms var(--motion-ease) both; }
+  .snapshot-card.is-visible .metric-list div:nth-child(1) { animation-delay: 260ms; }
+  .snapshot-card.is-visible .metric-list div:nth-child(2) { animation-delay: 340ms; }
+  .snapshot-card.is-visible .metric-list div:nth-child(3) { animation-delay: 420ms; }
 
-  .portfolio-section, .method-section { padding-block: 64px; }
-  .section-header { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 24px; }
+  @keyframes metric-line-in {
+    from { opacity: 0; translate: 12px 0; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .portfolio-section, .method-section { padding-block: 74px; }
+  .portfolio-section::before {
+    background:
+      linear-gradient(90deg, transparent 0, transparent calc(50% - 1px), rgba(0,0,0,.025) 50%, transparent calc(50% + 1px)),
+      #FAF8F2;
+  }
+  .portfolio-section > .section-folio {
+    right: 0;
+    top: 72px;
+    z-index: -1;
+    color: rgba(0,0,0,.032);
+    font-size: clamp(120px, 18vw, 250px);
+    opacity: 0;
+    translate: 0 12px;
+    transition: opacity 900ms var(--motion-ease), translate 900ms var(--motion-ease);
+  }
+  .portfolio-section.is-visible > .section-folio { opacity: 1; translate: 0 0; }
+  .section-header { min-height: 94px; display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 26px; position: relative; padding-top: 24px; }
+  .section-header::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: rgba(0,0,0,.16);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms var(--motion-ease);
+  }
+  .section-header.is-visible::before { transform: scaleX(1); }
   .section-header.narrow { max-width: 760px; display: block; }
   .section-header h2 { max-width: 720px; margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; font-weight: 640; letter-spacing: -.015em; }
 
@@ -233,17 +353,46 @@ const approach = [
     min-height: 390px;
     display: flex;
     flex-direction: column;
-    padding: 26px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     border: 1px solid rgba(0,0,0,.12);
     border-radius: 22px;
-    background: rgba(255,255,255,.72);
+    background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,255,255,.72));
     box-shadow: 0 18px 46px rgba(36,30,23,.055);
     transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) ease, box-shadow var(--motion-base) var(--motion-ease);
   }
+  .venture-card > * { position: relative; z-index: 1; }
+  .venture-card::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: 0;
+    height: 2px;
+    background: #000;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 850ms var(--motion-ease), opacity var(--motion-fast) ease;
+  }
+  .venture-card.is-visible::before { transform: scaleX(1); }
+  .card-folio {
+    position: absolute !important;
+    right: 20px;
+    bottom: 42px;
+    z-index: 0 !important;
+    color: rgba(0,0,0,.038);
+    font-size: 118px;
+    font-weight: 700;
+  }
   .venture-card:hover, .venture-card:focus-within { transform: translateY(-4px); border-color: rgba(0,0,0,.24); box-shadow: 0 28px 70px rgba(36,30,23,.12); }
   .venture-card.dark { color: #fff; background: #0B0C0E; }
+  .venture-card.dark::before { background: rgba(255,255,255,.82); }
+  .venture-card.dark .card-folio { color: rgba(255,255,255,.055); }
   .card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 42px; }
-  .venture-logo { width: 64px; height: 64px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid rgba(0,0,0,.10); border-radius: 18px; background: #fff; box-shadow: 0 12px 30px rgba(36,30,23,.08); overflow: hidden; }
+  .venture-logo { width: 64px; height: 64px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid rgba(0,0,0,.10); border-radius: 18px; background: #fff; box-shadow: 0 12px 30px rgba(36,30,23,.08); overflow: hidden; transition: translate var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease); }
+  .venture-card:hover .venture-logo, .venture-card:focus-within .venture-logo { translate: 0 -2px; box-shadow: 0 16px 38px rgba(36,30,23,.13); }
   .venture-card .venture-logo img { width: 100% !important; height: 100% !important; min-height: 0 !important; max-width: 100%; max-height: 100%; object-fit: contain !important; filter: none !important; display: block; }
   .dark .venture-logo { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.08); }
   .card-head em, .card-category { color: #555; font-size: 11px; font-style: normal; font-weight: 860; letter-spacing: .14em; text-transform: uppercase; text-align: right; }
@@ -267,18 +416,68 @@ const approach = [
     line-height: 1;
     white-space: nowrap;
   }
+  .project-link span { display: inline-block; margin-left: 6px; transition: translate var(--motion-base) var(--motion-ease); }
+  .project-link:hover span, .project-link:focus-visible span, .venture-card:hover .project-link span, .venture-card:focus-within .project-link span { translate: 3px 0; }
   .venture-card:hover .project-link, .venture-card:focus-within .project-link { transform: scale(1.06); color: #fff; background: #000; box-shadow: 0 14px 32px rgba(0,0,0,.16); }
   .dark .project-link { color: #fff; border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.08); }
   .dark:hover .project-link, .dark:focus-within .project-link { color: #000; background: #fff; }
 
-  .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .approach-grid article { min-height: 230px; padding: 24px; border: 1px solid rgba(0,0,0,.12); border-radius: 18px; background: rgba(255,255,255,.66); transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) ease, box-shadow var(--motion-base) var(--motion-ease), background-color var(--motion-fast) ease; }
+  .method-section::before {
+    background:
+      radial-gradient(circle at 12% 76%, rgba(36,30,23,.055), transparent 24%),
+      linear-gradient(rgba(0,0,0,.022) 1px, transparent 1px),
+      #FFFFFF;
+    background-size: auto, 100% 56px, auto;
+  }
+  .method-section > .section-folio {
+    left: 0;
+    bottom: 56px;
+    z-index: -1;
+    color: rgba(0,0,0,.028);
+    font-size: clamp(130px, 18vw, 260px);
+    opacity: 0;
+    translate: -12px 0;
+    transition: opacity 900ms var(--motion-ease), translate 900ms var(--motion-ease);
+  }
+  .method-section.is-visible > .section-folio { opacity: 1; translate: 0 0; }
+
+  .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; position: relative; }
+  .approach-grid article { min-height: 230px; padding: 24px; position: relative; border: 1px solid rgba(0,0,0,.12); border-radius: 18px; background: rgba(250,248,242,.72); transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) ease, box-shadow var(--motion-base) var(--motion-ease), background-color var(--motion-fast) ease; }
   .approach-grid article:hover { transform: translateY(-3px); border-color: rgba(0,0,0,.21); background: rgba(255,255,255,.9); box-shadow: 0 18px 46px rgba(36,30,23,.07); }
-  .approach-grid span { display: block; margin-bottom: 42px; font-size: 12px; font-weight: 820; letter-spacing: .16em; }
+  .approach-grid span { display: flex; align-items: center; gap: 12px; margin-bottom: 34px; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 40px; font-weight: 680; letter-spacing: -.04em; line-height: 1; }
+  .approach-grid span::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: rgba(0,0,0,.28);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 800ms var(--motion-ease);
+  }
+  .approach-grid article.is-visible span::after { transform: scaleX(1); }
   .approach-grid h3 { margin-bottom: 14px; font-size: 25px; line-height: 1.08; font-weight: 720; }
   .approach-grid p { color: #3B3B3B; font-size: 15px; line-height: 1.55; }
 
-  .cta-section { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; margin: 48px auto 82px; padding: 32px; border-radius: 22px; color: #fff; background: #000; }
+  .cta-section { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; margin: 58px auto 82px; padding: 34px; overflow: hidden; border-radius: 22px; color: #fff; background: linear-gradient(rgba(255,255,255,.034) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.034) 1px, transparent 1px), #000; background-size: 48px 48px; box-shadow: 0 28px 72px rgba(0,0,0,.16); }
+  .cta-section > * { position: relative; z-index: 1; }
+  .cta-section > .cta-note,
+  .cta-section > .section-folio { position: absolute; }
+  .cta-note {
+    right: 30px;
+    top: 18px;
+    color: rgba(255,255,255,.12);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+  }
+  .cta-section > .section-folio {
+    right: 12px;
+    bottom: -8px;
+    z-index: 0;
+    color: rgba(255,255,255,.07);
+    font-size: 160px;
+  }
   .cta-section .eyebrow { color: rgba(255,255,255,.5); }
   .cta-section h2 { max-width: 760px; margin: 0; color: #fff; font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 640; }
   .cta-section .button.primary { color: #000; background: #fff; }
@@ -298,12 +497,22 @@ const approach = [
     .hero-section, .portfolio-section, .method-section, .cta-section { width: min(100% - 32px, 1180px); }
     .brand-link { width: 154px; }
     h1 { font-size: clamp(48px, 14vw, 64px); line-height: .98; }
-    .portfolio-section, .method-section { padding-block: 44px; }
+    .portfolio-section, .method-section { padding-block: 52px; }
+    .section-header { min-height: 0; padding-top: 20px; }
+    .hero-section > .section-folio { top: 22%; right: -18px; font-size: 180px; }
+    .portfolio-section > .section-folio, .method-section > .section-folio { font-size: 124px; }
+    .portfolio-section > .section-folio { top: 50px; }
+    .method-section > .section-folio { bottom: 36px; }
     .venture-card { min-height: 0; padding: 22px; }
+    .venture-card::before { left: 22px; right: 22px; }
+    .card-folio { right: 16px; bottom: 34px; font-size: 92px; }
     .cta-section { margin-bottom: 64px; padding: 26px; }
+    .cta-note { right: 24px; top: 20px; }
+    .cta-section > .section-folio { right: 8px; font-size: 124px; }
   }
 
   @media (hover: none) {
     .snapshot-card:hover, .venture-card:hover, .approach-grid article:hover { transform: none; }
+    .venture-card:hover .venture-logo { translate: none; box-shadow: 0 12px 30px rgba(36,30,23,.08); }
   }
 </style>
