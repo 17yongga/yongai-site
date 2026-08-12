@@ -1,5 +1,38 @@
 # YongAI Site — STATUS.md
-> Updated: 2026-06-30
+> Updated: 2026-08-12
+
+## Current State (2026-08-12 — anti-grid homepage and process redesign)
+- Removed the homepage's generated-looking square grids and related decorative field treatments from the hero, portfolio, method, and CTA surfaces.
+- Replaced the unclear hero phrase `Small portfolio. Real surfaces.` with a plain-language `Portfolio at a glance` snapshot headed `What is moving now.` and clarified the three supporting metrics.
+- Rebuilt `How we build` from three equal text boxes into an interactive editorial process: a three-stage guided index controls companion working folios for framing the proof, building the slice, and reading evidence. All essential copy and all three illustrations remain in static HTML without JavaScript.
+- Generated and manually audited three YongAI-specific monochrome paper-collage process plates. Rejected initial plates that reintroduced graph-paper/grid motifs, regenerated cleaner variants, compressed the approved WebP assets to a combined ~544 KB, and added deterministic labels/captions in HTML rather than relying on generated text.
+- Slowed and strengthened one-shot reveals to 980 ms desktop / 1080 ms mobile with 24 px / 18 px travel and a gradual opacity midpoint; process folios settle over 1050 ms. Reduced motion remains immediate and there is no loop, parallax, or scroll hijacking.
+- Local verification: Astro built 11 pages; structural assertions passed; browser QA at 320/390/820/1440 showed exact viewport widths, zero overflow, zero broken images, zero console errors, zero hidden reveals, zero grid backgrounds, correct exclusive state/ARIA for all three process steps, and zero running reduced-motion animations.
+
+## Current State (2026-08-11 — production-layout editorial polish live)
+- Preserved the approved production homepage structure, copy, venture order, links, and responsive breakpoints while adding a restrained YongAI v3 visual layer: tonal white/ivory section fields, fine editorial grids, `aria-hidden` folio numerals, line-draw details, richer card depth, and a guided-thread treatment for the three-step method.
+- Extended the existing one-shot scroll system so ambient section graphics, metric rows, card rules, approach rails, logos, and CTA arrows animate in the same `cubic-bezier(0.22, 1, 0.36, 1)` language. No parallax, looping motion, scroll hijacking, or new animation dependency was added.
+- Deployed to `https://yongai.ca/` from commit `b316883`; CloudFront invalidation `I94OOBHG53WILPZMREQPLIYYL2` completed. The rejected `/systems/` HTML remained excluded from production, while both S3-only partner documents were preserved.
+- Verification: production QA passed at 320/390/820/1440px with zero overflow, broken images, failed resources, console errors, clipped controls, or hidden reveals; homepage/OnlyPets/Cue route checks passed; reduced-motion has zero running animations; no-JavaScript content remains visible; mobile menu open/close/Escape/focus behavior and desktop hover states passed.
+
+## Current State (2026-07-30 — YongAI Systems concept review)
+- Researched North Group and The General Consulting Company as first-party references for a new B2B AI-services venture. Saved the source-grounded comparison and claim boundaries in `research/yongai-systems-reference-brief-2026-07-30.md`.
+- Established the working portfolio boundary: YongAI remains the parent portfolio; UrHermes serves individuals and solo founders; **YongAI Systems** serves teams and established businesses around shared workflows, controls, implementation, adoption, and ongoing ownership.
+- Built `src/pages/systems.astro` around an operating-workflow narrative, four delivery capabilities, a four-level engagement ladder, concrete first-use cases, an explicit UrHermes comparison, founder/operator evidence, and a single workflow-led conversion path.
+- Published the concept only to `https://preview.yongai.ca/systems/`; production `yongai.ca` remains unchanged. The route includes an explicit `noindex,nofollow` meta directive while it is under review.
+- Verification: Astro built 11 static pages; local QA at 320/390/820/1440px found zero overflow, broken images, console errors, failed requests, or hidden content after scroll; reduced motion has zero active animations. Live route returns 200 with the expected title, hero, description, and robots directive.
+
+## Current State (2026-07-28 — isolated review previews deployed)
+- The approved Operator's Portfolio redesign is now available at `https://preview.yongai.ca` through isolated CloudFront distribution `E6K29UAEPXEJT`, backed by the dedicated S3 prefix `/review-yongai`.
+- The approved UrHermes Operating Dossier redesign is now available at `https://preview.urhermes.com` through isolated CloudFront distribution `E3CJ1DY45U4WZO`, backed by the dedicated S3 prefix `/review-urhermes`.
+- Both preview origins have hostname-specific ACM certificates and Route 53 A/AAAA aliases. The new Systems route carries explicit `noindex,nofollow`; production `yongai.ca` and `urhermes.com` remain unchanged.
+- Builds and UrHermes source validators pass. Live checks return 200, remote key manifests exactly match the staged files (94 YongAI, 45 UrHermes), desktop visual QA is styled correctly, and browser checks show zero overflow, broken images, or failed resources.
+
+## Current State (2026-07-28 — Operator's Portfolio refinement, local review)
+- Re-art-directed the YongAI homepage as an evidence-led Operator's Portfolio: a factual Gary-led hero, corrected two-product TestFlight count, asymmetric Flowt lead-venture feature using a real product surface, and a four-row maturity ledger instead of five equal cards.
+- Fixed the formerly invisible UrHermes ledger row, removed false whole-row movement, kept reveal content visible during fast/full-page capture, improved mobile status order and heading fit, and synchronized UrHermes naming/menu accessibility.
+- Local build passed with 10 static pages. Desktop visual review and true-CDP 390×844 QA found 0 horizontal overflow (`innerWidth`, document and body width all 390), correct mobile menu state, and no clipped H1.
+- Local review only. Not deployed in this session.
 
 ## What's Live
 - **YongAI venture portfolio:** https://yongai.ca ✅ restored/rebuilt as the venture homepage on 2026-06-30

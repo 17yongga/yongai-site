@@ -29,13 +29,14 @@ export function initAnimations() {
           element.classList.add('visible', 'is-visible');
           element.animate(
             [
-              { opacity: 0, translate: `0 ${isMobile ? 12 : 14}px` },
+              { opacity: 0, translate: `0 ${isMobile ? 18 : 24}px` },
+              { opacity: 0.72, offset: 0.62 },
               { opacity: 1, translate: '0 0' },
             ],
             {
-              duration: isMobile ? 900 : 680,
-              delay: delay + (isMobile ? 40 : 0),
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              duration: isMobile ? 1080 : 980,
+              delay: delay + (isMobile ? 60 : 0),
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
               fill: 'backwards',
             }
           );
