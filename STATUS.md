@@ -1,6 +1,12 @@
 # YongAI Site — STATUS.md
 > Updated: 2026-08-12
 
+## Current State (2026-08-12 — project cards restored and venture-studio hero refined)
+- Restored the five-project portfolio to the previous two-column card presentation, including each venture's logo, status, category, description, proof tags, hover treatment, and uniform project CTA. Removed the asymmetric Flowt feature and horizontal ledger presentation.
+- Reframed the hero at a more appropriate venture-studio altitude: `Independent venture studio` / `Ventures built for what’s next.` The supporting line now describes YongAI as moving ambitious software and AI-enabled ventures from premise to working product and real-world proof without making inflated category or market claims.
+- Preserved the approved anti-grid correction, plain-language portfolio snapshot, slower reveal motion, and illustrated three-stage How We Build experience.
+- Local verification: Astro built 11 pages; structural checks confirm five cards and no lead-feature block; browser QA at 320/390/820/1440 found exact viewport widths, zero overflow, broken images, console errors, hidden reveals, or grid backgrounds; all method states and reduced motion passed.
+
 ## Current State (2026-08-12 — anti-grid homepage and process redesign)
 - Removed the homepage's generated-looking square grids and related decorative field treatments from the hero, portfolio, method, and CTA surfaces.
 - Replaced the unclear hero phrase `Small portfolio. Real surfaces.` with a plain-language `Portfolio at a glance` snapshot headed `What is moving now.` and clarified the three supporting metrics.

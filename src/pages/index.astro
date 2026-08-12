@@ -63,9 +63,6 @@ const metrics = [
   ['2', 'mobile products now testing through TestFlight'],
 ];
 
-const featuredVenture = ventures[0];
-const portfolioLedger = ventures.slice(1);
-
 const approach = [
   {
     number: '01',
@@ -101,8 +98,8 @@ const approach = [
 ---
 
 <Layout
-  title="YongAI — Useful software, built fast"
-  description="YongAI builds focused software ventures and AI-enabled workflows using small-team execution, applied AI tooling, and testing discipline."
+  title="YongAI — Ventures built for what’s next"
+  description="YongAI is an independent venture studio creating focused software products and AI-enabled ventures from first premise to real-world proof."
   ogImage="https://yongai.ca/brand/v3/YongAI_website_header_black_on_light_2400x600.png"
 >
   <main class="brand-page">
@@ -110,10 +107,10 @@ const approach = [
 
     <section class="hero-section">
       <div class="hero-copy" data-reveal>
-        <p class="eyebrow">Operator’s portfolio · Gary Yong</p>
-        <h1>Five ventures. One operator.</h1>
+        <p class="eyebrow">Independent venture studio</p>
+        <h1>Ventures built for what’s next.</h1>
         <p class="hero-sub">
-          YongAI is Gary Yong’s working portfolio of focused software products and AI-enabled workflows. Each venture is shown with its current state, working surface, and next proof point.
+          YongAI creates focused software products and AI-enabled ventures, moving ambitious ideas from first premise to working product and real-world proof.
         </p>
         <div class="hero-actions">
           <a href="#portfolio" class="button primary">View portfolio</a>
@@ -138,31 +135,14 @@ const approach = [
     <section id="portfolio" class="portfolio-section">
       <div class="section-header" data-reveal>
         <p class="eyebrow">Featured ventures</p>
-        <h2>Current work, ordered by evidence.</h2>
+        <h2>Products with a clear job to do.</h2>
       </div>
 
-      <article class="featured-venture" data-reveal>
-        <div class="featured-copy">
-          <div class="featured-folio"><span>01 / Lead venture</span><span>{featuredVenture.status}</span></div>
-          <p class="eyebrow">{featuredVenture.category}</p>
-          <h3>{featuredVenture.name}</h3>
-          <p>{featuredVenture.description}</p>
-          <div class="featured-proof" aria-label="Flowt product surfaces">
-            {featuredVenture.proof.map((item) => <span>{item}</span>)}
-          </div>
-          <a class="project-link featured-link" href={featuredVenture.url}>Open live product →</a>
-        </div>
-        <figure class="featured-media">
-          <img src="/portfolio/flowt/dashboard.png" alt="Flowt shared-finance dashboard showing a real Budget Space" width="1179" height="2556" loading="eager" />
-          <figcaption>Real product surface · Budget Space dashboard</figcaption>
-        </figure>
-      </article>
-
       <div class="venture-board">
-        {portfolioLedger.map((venture, index) => (
+        {ventures.map((venture, index) => (
           <article class={`venture-card ${venture.dark ? 'dark' : ''}`} data-reveal style={`--reveal-delay: ${(index % 2) * 70}ms`}>
             <div class="card-head">
-              <div class="venture-logo" aria-hidden="true">
+              <div class="venture-logo" aria-label={`${venture.name} logo`}>
                 <img src={venture.logo} alt={venture.logoAlt} loading="lazy" />
               </div>
               <em>{venture.status}</em>
@@ -446,35 +426,7 @@ const approach = [
   .portfolio-section { padding-block: clamp(100px,12vw,180px); }
   .section-header { max-width: 900px; margin-bottom: 74px; }
   .section-header h2 { font-size: clamp(4rem,7.5vw,7.6rem); line-height: .86; letter-spacing: -.04em; }
-  .featured-venture { display: grid; grid-template-columns: minmax(0,.9fr) minmax(380px,1.1fr); min-height: 690px; margin-bottom: 86px; color: #fff; background: #0B0C0E; }
-  .featured-copy { display: flex; flex-direction: column; padding: clamp(42px,6vw,76px); }
-  .featured-folio { display: flex; justify-content: space-between; gap: 24px; margin-bottom: auto; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.24); color: rgba(255,255,255,.62); font-size: 11px; font-weight: 820; letter-spacing: .13em; text-transform: uppercase; }
-  .featured-copy .eyebrow { margin-top: 56px; color: rgba(255,255,255,.55); }
-  .featured-copy h3 { margin: 0 0 18px; color: #fff; font-size: clamp(4rem,6vw,6.4rem); line-height: .84; }
-  .featured-copy > p:not(.eyebrow) { max-width: 590px; color: rgba(255,255,255,.7); font-size: 17px; line-height: 1.6; }
-  .featured-proof { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0 30px; }
-  .featured-proof span { padding: 7px 10px; border: 1px solid rgba(255,255,255,.22); font-size: 11px; font-weight: 780; }
-  .featured-link { align-self: flex-start; width: auto; min-width: 170px; margin: 0; color: #0B0C0E; background: #fff; }
-  .featured-media { position: relative; min-height: 690px; margin: 0; overflow: hidden; background: #1c2544; }
-  .featured-media img { width: 100%; height: 100%; min-height: 690px; object-fit: cover; object-position: center 10%; filter: saturate(.72) contrast(1.04); }
-  .featured-media figcaption { position: absolute; right: 18px; bottom: 18px; padding: 8px 10px; color: #fff; background: rgba(11,12,14,.86); font-size: 10px; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
-  .venture-board { display: block; border-top: 1px solid #0B0C0E; }
-  .venture-card { min-height: 0; display: grid; grid-template-columns: 90px minmax(160px,.6fr) minmax(280px,1.35fr) 170px; grid-template-rows: auto auto auto; gap: 20px 32px; align-items: center; padding: 34px 0; border: 0; border-bottom: 1px solid rgba(11,12,14,.18); border-radius: 0; background: transparent; box-shadow: none; }
-  .venture-card.dark { color: #0B0C0E; background: transparent; }
-  .venture-card::before { content: ''; width: 0; height: 2px; grid-column: 1 / -1; grid-row: 1; align-self: start; background: #0B0C0E; transition: width var(--motion-base) var(--motion-ease); }
-  .venture-card:hover::before, .venture-card:focus-within::before { width: 100%; }
-  .venture-card:hover, .venture-card:focus-within { background: #fff; transform: none; }
-  .card-head { display: contents; }
-  .venture-logo { grid-column: 1; grid-row: 1 / 4; width: 72px; height: 72px; }
-  .card-head em { grid-column: 4; grid-row: 1; text-align: right; color: #555; }
-  .dark .card-head em { color: #555; }
-  .dark .proof-tags span { color: #000; border-color: rgba(0,0,0,.1); background: rgba(255,255,255,.72); }
-  .dark .project-link { color: #000; border-color: rgba(0,0,0,.13); background: rgba(255,255,255,.72); }
-  .card-category { display: none; }
-  .venture-card h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: clamp(2rem,3vw,3rem); }
-  .venture-card p, .dark p { grid-column: 2 / 4; grid-row: 2; margin: 0; color: #3b3935; }
-  .proof-tags { grid-column: 2 / 4; grid-row: 3; margin: 0; padding: 0; }
-  .project-link { grid-column: 4; grid-row: 3; align-self: end; justify-self: end; margin: 0; }
+
   .method-section { width: 100%; max-width: none; padding: clamp(100px,12vw,170px) max(48px,calc((100vw - 1180px)/2)); background: #0B0C0E; color: #fff; }
   .method-section .eyebrow, .method-section p { color: rgba(255,255,255,.58); }
   .method-section h2 { max-width: 920px; color: #fff; font-size: clamp(4rem,7vw,7rem); line-height: .86; }
@@ -488,15 +440,6 @@ const approach = [
 
   @media (max-width: 900px) {
     .hero-section { grid-template-columns: 1fr; }
-    .featured-venture { grid-template-columns: 1fr; }
-    .featured-media { min-height: 520px; }
-    .featured-media img { min-height: 520px; object-position: center 14%; }
-    .venture-card { grid-template-columns: 72px 1fr auto; }
-    .venture-logo { grid-row: 1; }
-    .venture-card h3 { grid-column: 2; }
-    .card-head em { grid-column: 3; }
-    .venture-card p, .dark p, .proof-tags { grid-column: 2 / 4; }
-    .project-link { grid-column: 3; }
   }
   @media (max-width: 560px) {
     .hero-section { width: 100%; min-height: auto; padding: 64px 20px 70px; }
@@ -504,21 +447,7 @@ const approach = [
     .hero-section .eyebrow { max-width: 100%; line-height: 1.5; }
     .hero-actions { align-items: stretch; flex-direction: column; }
     .snapshot-card { box-shadow: 9px 9px 0 rgba(255,255,255,.08); }
-    .featured-venture { width: calc(100% + 40px); min-height: 0; margin: 0 -20px 62px; }
-    .featured-copy { padding: 36px 20px 42px; }
-    .featured-folio { align-items: flex-start; flex-direction: column; gap: 7px; margin-bottom: 42px; }
-    .featured-copy .eyebrow { margin-top: 0; }
-    .featured-copy h3 { font-size: 4.4rem; }
-    .featured-media, .featured-media img { min-height: 430px; }
-    .venture-card { grid-template-columns: 58px 1fr; padding-block: 28px; }
-    .venture-logo { width: 50px; height: 50px; }
-    .venture-card h3 { grid-column: 2; }
-    .venture-card p, .dark p { grid-column: 1 / 3; grid-row: 2; }
-    .proof-tags { grid-column: 1 / 3; grid-row: 3; }
-    .card-head em { grid-column: 1 / 3; grid-row: 2; text-align: left; }
-    .venture-card p, .dark p { grid-row: 3; }
-    .proof-tags { grid-row: 4; }
-    .project-link { grid-column: 1 / 3; grid-row: 5; justify-self: stretch; min-height: 48px; }
+
     .method-section, .cta-section { width: 100%; padding-inline: 20px; }
     .method-section h2, .cta-section h2 { font-size: clamp(3rem,14vw,3.7rem); line-height: .94; }
     .method-step { min-height: 0; grid-template-columns: 54px 1fr; padding: 24px 14px 24px 0; }
