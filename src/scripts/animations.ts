@@ -1,17 +1,19 @@
 // Lightweight, CSS-first motion for public YongAI pages.
-// IntersectionObserver only toggles state; transforms stay compositor-friendly.
+// IntersectionObserver only activates one-shot states; transforms stay compositor-friendly.
 
 export function initAnimations() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.matchMedia('(max-width: 640px)').matches;
   const revealElements = document.querySelectorAll<HTMLElement>('.reveal, [data-reveal]');
+  const ambientElements = document.querySelectorAll<HTMLElement>('[data-animate]');
+  const animationElements = [...new Set([...revealElements, ...ambientElements])];
 
-  if (revealElements.length === 0) return;
+  if (animationElements.length === 0) return;
 
   document.documentElement.classList.add('motion-ready');
 
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealElements.forEach((element) => {
+    animationElements.forEach((element) => {
       element.classList.add('visible', 'is-visible');
     });
     return;
@@ -20,13 +22,16 @@ export function initAnimations() {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const element = entry.target as HTMLElement;
+        if (!entry.isIntersecting) return;
+
+        const element = entry.target as HTMLElement;
+        element.classList.add('visible', 'is-visible');
+
+        if (element.matches('.reveal, [data-reveal]')) {
           const delay = Number.parseFloat(
             getComputedStyle(element).getPropertyValue('--reveal-delay')
           ) || 0;
 
-          element.classList.add('visible', 'is-visible');
           element.animate(
             [
               { opacity: 0, translate: `0 ${isMobile ? 18 : 24}px` },
@@ -40,12 +45,13 @@ export function initAnimations() {
               fill: 'backwards',
             }
           );
-          observer.unobserve(entry.target);
         }
+
+        observer.unobserve(element);
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    { threshold: 0.04, rootMargin: '0px 0px -20px 0px' }
   );
 
-  revealElements.forEach((el) => observer.observe(el));
+  animationElements.forEach((element) => observer.observe(element));
 }

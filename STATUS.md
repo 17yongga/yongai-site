@@ -1,5 +1,10 @@
 # YongAI Site — STATUS.md
-> Updated: 2026-08-12
+> Updated: 2026-08-18
+
+## Current State (2026-08-18 — GitHub reconciliation)
+- Reconciled local `main` with the single newer GitHub commit without rewriting history. Preserved the currently approved/live homepage where the merge conflicted and retained the remote ambient-animation support.
+- Created safety branch `backup/pre-github-reconcile-20260818-171122` before merging.
+- Verification: Astro production build passed with 11 pages, no source conflict markers, zero deprecated YongAI contact emails, and nine canonical `gary.yong@yongai.ca` references.
 
 ## Current State (2026-08-12 — project cards restored and venture-studio hero refined)
 - Restored the five-project portfolio to the previous two-column card presentation, including each venture's logo, status, category, description, proof tags, hover treatment, and uniform project CTA. Removed the asymmetric Flowt feature and horizontal ledger presentation.
